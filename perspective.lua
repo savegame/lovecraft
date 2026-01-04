@@ -96,8 +96,8 @@ vec4 effect(vec4 colour,Image UNUSED1,vec2 UNUSED2,vec2 inverted)
       vec2 pA=v1+A1*dis;
 
       //uv
-      number r=length(p-pA)/sqrt(1-ct*ct);
-      uv=vec2(1-r/length(v2-v3),(dis+r*ct)/length(v2-v1));
+      number r=length(p-pA)/sqrt(1.0-ct*ct);
+      uv=vec2(1.0-r/length(v2-v3),(dis+r*ct)/length(v2-v1));
    }else if(eq0.x){
       //One Vanishing point occurs in numerically set scenarios in 3D, and is a feature of 2.5D
 
@@ -137,7 +137,7 @@ vec4 effect(vec4 colour,Image UNUSED1,vec2 UNUSED2,vec2 inverted)
       uv=vec2(intersect(v4,-H,A,normalize(p-A))/intersect(v4,-H,v2,-A1),intersect(v4,H,B,normalize(p-B))/intersect(v4,H,v2,-B1));
    }
 
-   return mask(colour,Texel(img,mod(uv*rep+vec2(p0.x-1,p0.y),one)));
+   return mask(colour,Texel(img,mod(uv*rep+vec2(p0.x-1.0,p0.y),one)));
 }
 ]]
 local pers = {}

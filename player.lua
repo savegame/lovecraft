@@ -106,9 +106,16 @@ function NewPlayer(x,y,z)
 
             moving = true
         end
+        if TouchJoystick.power > 0 then
+            mx = TouchJoystick.dx
+            my = TouchJoystick.dy
+
+            moving = true
+        end
 
         -- jump if on ground
-        if love.keyboard.isDown("space") and self.onGround then
+        local isJumpPressed = love.keyboard.isDown("space") or JumpButton.pressed
+        if isJumpPressed and self.onGround then
             self.ySpeed = self.ySpeed + 0.15
         end
 

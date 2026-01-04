@@ -137,10 +137,10 @@ function engine.newScene(renderWidth,renderHeight)
 
     -- define the shaders used in rendering the scene
     scene.threeShader = love.graphics.newShader[[
+        #ifdef VERTEX
         uniform mat4 view;
         uniform mat4 model_matrix;
 
-        #ifdef VERTEX
         vec4 position(mat4 transform_projection, vec4 vertex_position) {
             return view * model_matrix * vertex_position;
         }
